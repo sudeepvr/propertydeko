@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate - Find Your Dream Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23667eea" width="1200" height="400"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input,
+        .search-bar select,
+        .search-bar button {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-bar button {
+            background: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #ff5252;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filters select {
+            padding: 0.7rem 1rem;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .property-info {
+            padding: 1.5rem;
+        }
+
+        .property-price {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .property-location {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .detail-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .detail-label {
+            color: #999;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #333;
+            margin-top: 0.3rem;
+        }
+
+        .contact-btn {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #764ba2;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Lead Generation Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            margin-bottom: 0.5rem;
+            color: #333;
+            clear: both;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            color: #4caf50;
+            padding: 1rem;
+        }
+
+        .error-message {
+            display: none;
+            text-align: center;
+            color: #ff6b6b;
+            padding: 1rem;
+            background: #ffebee;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        /* Property Detail Modal */
+        #propertyDetailModal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease-in;
+            overflow-y: auto;
+        }
+
+        #propertyDetailModal.show {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 2rem;
+        }
+
+        .property-detail-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease-out;
+            margin-bottom: 2rem;
+        }
+
+        .property-detail-header {
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .detail-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .detail-close-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .property-detail-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .property-detail-price {
+            font-size: 1.8rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .property-detail-location {
+            color: #e0e0e0;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .property-detail-body {
+            padding: 2rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .detail-stat {
+            text-align: center;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .detail-stat-label {
+            color: #999;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-stat-value {
+            font-size: 1.8rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .detail-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .detail-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-feature {
+            padding: 1rem;
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-feature-title {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-feature-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        .detail-action-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .detail-contact-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .detail-contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Admin Styles */
+        .admin-btn {
+            background: #ff6b6b;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            opacity: 0.9;
+        }
+
+        #adminDashboard {
+            display: none;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        #adminDashboard.show {
+            display: block;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+
+        .admin-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .admin-form h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .add-property-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .add-property-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .properties-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .properties-list h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .leads-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .leads-list h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .property-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            background: #fafafa;
+        }
+
+        .lead-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            background: #fafafa;
+        }
+
+        .property-item-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+
+        .property-item-info p {
+            margin: 0.2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .lead-item-info {
+            flex: 1;
+        }
+
+        .lead-item-info p {
+            margin: 0.2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .property-item-price {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin: 0 2rem;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+
+        .admin-message {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .admin-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .admin-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-bar input,
+            .search-bar select {
+                min-width: auto;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .property-detail-content {
+                width: 95%;
+            }
+
+            .property-detail-title {
+                font-size: 1.5rem;
+            }
+
+            .property-detail-body {
+                padding: 1.5rem;
+            }
+
+            .detail-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .detail-actions {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .property-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .property-item-price {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">🏠 Propertydeko.com</div>
+            <ul>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" onclick="openAdminLogin(event)" class="admin-btn">👤 Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Search -->
+    <section class="hero">
+        <h1>Find Your Dream Home</h1>
+        <p>Browse thousands of properties available in your area</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Enter location...">
+            <input type="number" placeholder="Max price...">
+            <select>
+                <option>Any Type</option>
+                <option>House</option>
+                <option>Apartment</option>
+                <option>Condo</option>
+            </select>
+            <button>Search</button>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="container">
+        <div class="filters">
+            <select>
+                <option>Sort by: Newest</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Most Popular</option>
+            </select>
+            <select>
+                <option>Bedrooms: Any</option>
+                <option>1 Bedroom</option>
+                <option>2 Bedrooms</option>
+                <option>3+ Bedrooms</option>
+            </select>
+            <select>
+                <option>Property Type: All</option>
+                <option>House</option>
+                <option>Apartment</option>
+                <option>Condo</option>
+                <option>Land</option>
+            </select>
+        </div>
+
+        <!-- Properties Grid -->
+        <h2 class="section-title">Featured Properties</h2>
+        <div class="properties-grid" id="properties">
+            <p style="text-align: center; grid-column: 1/-1; color: #999;">Loading properties...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>RealEstate Pro is your trusted partner in finding the perfect property for your dreams.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#properties">Browse Properties</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Sell Your Property</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📞 (555) 123-4567</li>
+                    <li>📧 info@realestate.com</li>
+                    <li>📍 123 Real Estate Ave, City</li>
+                </ul>
+            </div>
+        </div>
+        <hr style="opacity: 0.2; margin: 1rem 0;">
+        <p>&copy; 2026 RealEstate Pro. All rights reserved.</p>
+    </footer>
+
+    <!-- Property Detail Modal -->
+    <div id="propertyDetailModal" class="modal">
+        <div class="property-detail-content">
+            <div class="property-detail-header">
+                <button class="detail-close-btn" onclick="closePropertyDetail()">&times;</button>
+                <div class="property-detail-title" id="detailTitle">Modern Family Home</div>
+                <div class="property-detail-price" id="detailPrice">$450,000</div>
+                <div class="property-detail-location" id="detailLocation">📍 Downtown District, City</div>
+            </div>
+            <div class="property-detail-body">
+                <div class="detail-grid">
+                    <div class="detail-stat">
+                        <div class="detail-stat-label">Bedrooms</div>
+                        <div class="detail-stat-value" id="detailBeds">4</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="detail-stat-label">Bathrooms</div>
+                        <div class="detail-stat-value" id="detailBaths">3</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="detail-stat-label">Square Feet</div>
+                        <div class="detail-stat-value" id="detailSqft">2,400</div>
+                    </div>
+                    <div class="detail-stat">
+                        <div class="detail-stat-label">Property Type</div>
+                        <div class="detail-stat-value" id="detailType" style="font-size: 1.2rem;">House</div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-section-title">📝 About This Property</div>
+                    <div class="detail-description" id="detailDescription">
+                        Beautiful modern home with great location and excellent amenities.
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-section-title">✨ Key Features</div>
+                    <div class="detail-features">
+                        <div class="detail-feature">
+                            <div class="detail-feature-title">🏡 Modern Design</div>
+                            <div class="detail-feature-desc">Contemporary architecture and finishes</div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-title">🌳 Large Lot</div>
+                            <div class="detail-feature-desc">Spacious yard with mature trees</div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-title">🔌 Updated Systems</div>
+                            <div class="detail-feature-desc">New electrical and plumbing</div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-title">🅿️ Parking</div>
+                            <div class="detail-feature-desc">2-car attached garage</div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-title">🏊 Pool & Patio</div>
+                            <div class="detail-feature-desc">Resort-style backyard</div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-title">🛡️ Security</div>
+                            <div class="detail-feature-desc">Gated community with security</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button class="detail-action-btn detail-contact-btn" onclick="contactAgentViaLead()">📞 Contact Agent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lead Generation Modal -->
+    <div id="leadModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeLeadModal()">&times;</button>
+            <h2>🎯 Exclusive Offers for You</h2>
+            <p>Join thousands of happy homeowners. Get access to exclusive deals and personalized property recommendations.</p>
+            
+            <div class="error-message" id="leadErrorMessage"></div>
+            
+            <form id="leadForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Get Exclusive Access</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                ✓ Thank you! We'll contact you soon with exclusive offers.
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>🏢 Admin Dashboard - Property Management</h1>
+                <button class="logout-btn" onclick="adminLogout()">Logout</button>
+            </div>
+
+            <div id="adminMessage"></div>
+
+            <!-- Add Property Form -->
+            <div class="admin-form">
+                <h2>➕ Add New Property</h2>
+                <form id="propertyForm" onsubmit="addProperty(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="propTitle">Property Title</label>
+                            <input type="text" id="propTitle" required placeholder="Modern Family Home">
+                        </div>
+                        <div class="form-group">
+                            <label for="propPrice">Price ($)</label>
+                            <input type="number" id="propPrice" required placeholder="450000">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="propLocation">Location</label>
+                            <input type="text" id="propLocation" required placeholder="Downtown District, City">
+                        </div>
+                        <div class="form-group">
+                            <label for="propType">Property Type</label>
+                            <select id="propType" required>
+                                <option value="">Select Type</option>
+                                <option value="House">House</option>
+                                <option value="Apartment">Apartment</option>
+                                <option value="Condo">Condo</option>
+                                <option value="Land">Land</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="propBeds">Bedrooms</label>
+                            <input type="number" id="propBeds" required placeholder="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="propBaths">Bathrooms</label>
+                            <input type="number" id="propBaths" required placeholder="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="propSqft">Square Feet</label>
+                            <input type="number" id="propSqft" required placeholder="2400">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="propDescription">Description</label>
+                            <textarea id="propDescription" placeholder="Enter property details..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="add-property-btn">Add Property to Website</button>
+                </form>
+            </div>
+
+            <!-- Properties List -->
+            <div class="properties-list">
+                <h2>📋 Current Properties on Website</h2>
+                <div id="adminPropertiesList">
+                    <p style="color: #999; text-align: center;">Loading properties...</p>
+                </div>
+            </div>
+
+            <!-- Leads List -->
+            <div class="leads-list">
+                <h2>📧 Captured Leads</h2>
+                <div id="adminLeadsList">
+                    <p style="color: #999; text-align: center;">Loading leads...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let authToken = localStorage.getItem('authToken');
+        let currentPropertyId = null;
+
+        // ========== LEAD MODAL FUNCTIONALITY ==========
+        const leadModal = document.getElementById('leadModal');
+        const leadForm = document.getElementById('leadForm');
+        const successMessage = document.getElementById('successMessage');
+        const leadErrorMessage = document.getElementById('leadErrorMessage');
+
+        // Show lead modal after 5 seconds
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                leadModal.classList.add('show');
+            }, 5000);
+        });
+
+        function closeLeadModal() {
+            leadModal.classList.remove('show');
+        }
+
+        window.addEventListener('click', function(event) {
+            if (event.target === leadModal) {
+                closeLeadModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeLeadModal();
+            }
+        });
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const submitBtn = document.getElementById('submitBtn');
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> Submitting...';
+            leadErrorMessage.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/leads`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, phone })
+                });
+
+                if (response.ok) {
+                    leadForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+
+                    setTimeout(function() {
+                        closeLeadModal();
+                        leadForm.style.display = 'block';
+                        successMessage.style.display = 'none';
+                        leadForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Get Exclusive Access';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to submit lead');
+                }
+            } catch (error) {
+                leadErrorMessage.textContent = 'Error: ' + error.message;
+                leadErrorMessage.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Get Exclusive Access';
+            }
+        }
+
+        // ========== PROPERTY DETAIL MODAL ==========
+        const propertyDetailModal = document.getElementById('propertyDetailModal');
+
+        function showPropertyDetail(property) {
+            currentPropertyId = property._id;
+            document.getElementById('detailTitle').textContent = property.title;
+            document.getElementById('detailPrice').textContent = '$' + property.price.toLocaleString();
+            document.getElementById('detailLocation').textContent = '📍 ' + property.location;
+            document.getElementById('detailBeds').textContent = property.beds;
+            document.getElementById('detailBaths').textContent = property.baths;
+            document.getElementById('detailSqft').textContent = property.sqft.toLocaleString();
+            document.getElementById('detailType').textContent = property.type;
+            document.getElementById('detailDescription').textContent = property.description;
+
+            propertyDetailModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyDetail() {
+            propertyDetailModal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        propertyDetailModal.addEventListener('click', function(event) {
+            if (event.target === propertyDetailModal) {
+                closePropertyDetail();
+            }
+        });
+
+        function contactAgentViaLead() {
+            leadModal.classList.add('show');
+            closePropertyDetail();
+        }
+
+        // ========== LOAD PROPERTIES ==========
+        async function loadProperties() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/properties`);
+                const properties = await response.json();
+                
+                const grid = document.getElementById('properties');
+                const emojis = ['🏡', '🏢', '🏰', '🏘️', '🏗️', '🏠'];
+
+                if (properties.length === 0) {
+                    grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: #999;">No properties available yet.</p>';
+                    return;
+                }
+
+                grid.innerHTML = properties.map((prop, idx) => `
+                    <div class="property-card">
+                        <div class="property-image">${emojis[idx % emojis.length]}</div>
+                        <div class="property-info">
+                            <div class="property-price">$${prop.price.toLocaleString()}</div>
+                            <div class="property-title">${prop.title}</div>
+                            <div class="property-location">📍 ${prop.location}</div>
+                            <div class="property-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Beds</div>
+                                    <div class="detail-value">${prop.beds}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Baths</div>
+                                    <div class="detail-value">${prop.baths}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Sqft</div>
+                                    <div class="detail-value">${prop.sqft.toLocaleString()}</div>
+                                </div>
+                            </div>
+                            <button class="contact-btn" onclick='showPropertyDetail(${JSON.stringify(prop).replace(/'/g, "&apos;")})'>View Details</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading properties:', error);
+            }
+        }
+
+        // ========== ADMIN FUNCTIONALITY ==========
+        function openAdminLogin(event) {
+            event.preventDefault();
+            if (authToken) {
+                showAdminDashboard();
+            } else {
+                const username = prompt('Enter admin username:');
+                if (username !== null) {
+                    const password = prompt('Enter admin password:');
+                    adminLogin(username, password);
+                }
+            }
+        }
+
+        async function adminLogin(username, password) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    showAdminDashboard();
+                    showAdminMessage('Login successful!', 'success');
+                } else {
+                    showAdminMessage('Invalid credentials!', 'error');
+                }
+            } catch (error) {
+                showAdminMessage('Login error: ' + error.message, 'error');
+            }
+        }
+
+        function showAdminDashboard() {
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.container').style.display = 'none';
+            document.querySelector('footer').style.display = 'none';
+            document.getElementById('adminDashboard').classList.add('show');
+            loadAdminProperties();
+            loadAdminLeads();
+            window.scrollTo(0, 0);
+        }
+
+        function hideAdminDashboard() {
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('.hero').style.display = 'block';
+            document.querySelector('.container').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+            document.getElementById('adminDashboard').classList.remove('show');
+            loadProperties();
+        }
+
+        function adminLogout() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+            hideAdminDashboard();
+            showAdminMessage('Logged out successfully!', 'success');
+        }
+
+        function showAdminMessage(message, type) {
+            const msgDiv = document.getElementById('adminMessage');
+            msgDiv.className = 'admin-message ' + type;
+            msgDiv.textContent = message;
+            setTimeout(() => msgDiv.textContent = '', 3000);
+        }
+
+        async function addProperty(event) {
+            event.preventDefault();
+
+            const property = {
+                title: document.getElementById('propTitle').value,
+                price: parseFloat(document.getElementById('propPrice').value),
+                location: document.getElementById('propLocation').value,
+                type: document.getElementById('propType').value,
+                beds: parseInt(document.getElementById('propBeds').value),
+                baths: parseInt(document.getElementById('propBaths').value),
+                sqft: parseInt(document.getElementById('propSqft').value),
+                description: document.getElementById('propDescription').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/properties`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(property)
+                });
+
+                if (response.ok) {
+                    showAdminMessage('Property added successfully!', 'success');
+                    document.getElementById('propertyForm').reset();
+                    loadAdminProperties();
+                    loadProperties();
+                } else {
+                    throw new Error('Failed to add property');
+                }
+            } catch (error) {
+                showAdminMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteProperty(propertyId) {
+            if (!confirm('Are you sure you want to delete this property?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/properties/${propertyId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    showAdminMessage('Property deleted successfully!', 'success');
+                    loadAdminProperties();
+                    loadProperties();
+                }
+            } catch (error) {
+                showAdminMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        async function loadAdminProperties() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/properties`);
+                const properties = await response.json();
+                const list = document.getElementById('adminPropertiesList');
+
+                if (properties.length === 0) {
+                    list.innerHTML = '<p style="color: #999; text-align: center;">No properties added yet.</p>';
+                    return;
+                }
+
+                list.innerHTML = properties.map(prop => `
+                    <div class="property-item">
+                        <div class="property-item-info">
+                            <h3>${prop.title}</h3>
+                            <p>📍 ${prop.location}</p>
+                            <p>🏠 ${prop.beds} Beds | 🚿 ${prop.baths} Baths | 📏 ${prop.sqft} Sqft</p>
+                        </div>
+                        <div class="property-item-price">$${prop.price.toLocaleString()}</div>
+                        <button class="delete-btn" onclick="deleteProperty('${prop._id}')">Delete</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading admin properties:', error);
+            }
+        }
+
+        async function loadAdminLeads() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/leads`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load leads');
+
+                const leads = await response.json();
+                const list = document.getElementById('adminLeadsList');
+
+                if (leads.length === 0) {
+                    list.innerHTML = '<p style="color: #999; text-align: center;">No leads captured yet.</p>';
+                    return;
+                }
+
+                list.innerHTML = leads.map(lead => `
+                    <div class="lead-item">
+                        <div class="lead-item-info">
+                            <p><strong>${lead.fullName}</strong></p>
+                            <p>📧 ${lead.email}</p>
+                            <p>📱 ${lead.phone}</p>
+                            <p style="font-size: 0.8rem; color: #999;">📅 ${new Date(lead.createdAt).toLocaleString()}</p>
+                        </div>
+                        <button class="delete-btn" onclick="deleteLead('${lead._id}')">Delete</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading leads:', error);
+            }
+        }
+
+        async function deleteLead(leadId) {
+            if (!confirm('Delete this lead?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/leads/${leadId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    showAdminMessage('Lead deleted!', 'success');
+                    loadAdminLeads();
+                }
+            } catch (error) {
+                showAdminMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Load properties on page load
+        window.addEventListener('load', loadProperties);
+    </script>
+</body>
+</html>
