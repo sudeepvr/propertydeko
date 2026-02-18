@@ -9,6 +9,10 @@ require('dotenv').config();
 
 const app = express();
 
+app.get("/", (req, res) => {
+    res.send("PropertyDeko Backend is Live 🚀");
+});
+
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
@@ -228,3 +232,4 @@ app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
+
